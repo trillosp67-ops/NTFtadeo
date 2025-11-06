@@ -1,212 +1,99 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Tienda Utadeo — Merch Oficial</title>
-  <style>
-    :root{
-      --bg:#f6f9fc;
-      --surface:#fff;
-      --accent:#315190; /* Azul institucional Utadeo */
-      --accent-700:#27456f;
-      --muted:#6b7383;
-      --border:#e3e8ef;
-      --success:#28a745;
-      --danger:#dc3545;
-      --shadow:0 6px 18px rgba(49,81,144,0.08);
-      --radius:12px;
-      --font-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
-    }
-    *{box-sizing:border-box}
-    body{font-family:var(--font-sans);margin:0;background:var(--bg);color:#0b1220;padding:24px}
-    header{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,var(--accent),var(--accent-700));color:#fff;padding:18px;border-radius:14px;box-shadow:var(--shadow)}
-    header img.logo{height:52px;border-radius:8px;background:#fff;padding:4px}
-    header h1{margin:0;font-size:20px}
-    header p{margin:2px 0 0;font-size:13px;opacity:0.95}
-    .layout{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}
-    @media(max-width:980px){.layout{grid-template-columns:1fr}}
-    #productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .producto{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-    .producto img{width:100%;height:260px;object-fit:cover;border-radius:8px;background:#f0f2f6}
-    .producto h3{margin:10px 0 6px;font-size:16px;color:var(--accent-700)}
-    .producto p.price{margin:0 0 10px;font-weight:700}
-    .producto .meta{color:var(--muted);font-size:13px;margin-bottom:10px}
-    .producto .controls{margin-top:auto;display:flex;gap:8px}
-    .btn{border:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
-    .btn-primary{background:var(--accent);color:#fff}
-    .btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent)}
-    .carrito{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:sticky;top:24px;box-shadow:var(--shadow)}
-    #lista-carrito{list-style:none;padding:0;margin:10px 0 12px;max-height:320px;overflow:auto}
-    #lista-carrito li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:#fbfdff;margin-bottom:8px;border:1px solid #eef2fb}
-    .qty{display:flex;align-items:center;gap:6px}
-    .qty button{border:1px solid var(--border);background:transparent;padding:6px 8px;border-radius:6px;cursor:pointer}
-    .remove{background:var(--danger);color:#fff;border:none;padding:6px 8px;border-radius:6px;cursor:pointer}
-    .totales p{margin:6px 0;font-size:14px}
-    .totales .total{font-weight:800;font-size:18px;color:var(--accent-700)}
-    .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .vaciar{background:#f8d7da;color:var(--danger);border:1px solid rgba(220,53,69,0.12);padding:10px;border-radius:8px;cursor:pointer}
-    .finalizar{background:var(--success);color:#fff;border:none;padding:10px;border-radius:8px;cursor:pointer}
-    .pago{margin-top:12px;padding:10px;border-radius:8px;border:1px dashed var(--border);background:#fbfdff}
-    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NFT Mascota UTADEO – Simulación Educativa</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;background:#f8fafc;margin:0;padding:20px;color:#0f172a}
+  h1{color:#00558F}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;max-width:420px;margin:auto;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  img{width:100%;border-radius:10px}
+  label{display:block;margin-top:10px;font-size:14px;color:#0f172a}
+  input,textarea,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;font-size:14px}
+  button{background:#00558F;color:#fff;border:none;border-radius:8px;padding:10px 16px;margin-top:12px;cursor:pointer}
+  button:hover{background:#00A9A4}
+  pre{background:#f1f5f9;padding:10px;border-radius:8px;font-size:12px;overflow:auto}
+  .muted{color:#64748b;font-size:13px}
+  .preview{margin-top:20px;text-align:center}
+  .qr{margin-top:10px}
+</style>
 </head>
 <body>
-<header>
-  <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Utadeo_logo.png" alt="Logo Utadeo">
-  <div>
-    <h1>Tienda Oficial — Universidad Jorge Tadeo Lozano</h1>
-    <p>Merch Utadeo • Paleta azul institucional</p>
-  </div>
-</header>
 
-<main class="layout">
-  <section>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px">
-      <div>
-        <label for="categoria">Categoría:</label>
-        <select id="categoria">
-          <option value="todos">Todos</option>
-          <option value="mochilas">Mochilas</option>
-          <option value="ropa">Ropa</option>
-          <option value="tazas">Tazas</option>
-        </select>
-      </div>
-      <small style="color:var(--muted)">Moneda: <strong>COP</strong></small>
-    </div>
-    <section id="productos"></section>
-  </section>
+<h1>🐾 NFT Coleccionable – Mascota UTADEO</h1>
+<p class="muted">Simulación educativa: este NFT no tiene valor comercial ni conexión blockchain real. Se guarda localmente.</p>
 
-  <aside class="carrito">
-    <h2>🛒 Carrito</h2>
-    <p><strong>Items: <span id="cantidad-carrito">0</span></strong></p>
-    <ul id="lista-carrito"></ul>
-    <div class="totales">
-      <p>Subtotal: <strong id="subtotal-text">COP $0</strong></p>
-      <p>Descuento: <strong id="descuento-text">COP $0</strong></p>
-      <p>Impuestos: <strong id="impuestos-text">COP $0</strong></p>
-      <p class="total">Total: <strong id="total-text">COP $0</strong></p>
-    </div>
-    <div class="acciones">
-      <button id="btn-vaciar" class="vaciar">Vaciar</button>
-      <button id="btn-finalizar" class="finalizar">Finalizar</button>
-    </div>
-    <div class="pago">
-      <h3>💳 Pago (sandbox)</h3>
-      <div id="paypal-button-container" style="margin-top:8px;display:none;"></div>
-    </div>
-  </aside>
-</main>
+<div class="card">
+  <img src="induccion.padres.utadeo.2019-8.jpg" alt="Mascota UTADEO">
+  <label>Nombre del estudiante</label>
+  <input id="nombre" placeholder="Ej: Ana Gómez">
 
-<footer>
-  <small>Demo educativa • Universidad Jorge Tadeo Lozano</small>
-</footer>
+  <label>Programa académico</label>
+  <select id="programa">
+    <option>Psicología</option>
+    <option>Ingeniería</option>
+    <option>Arquitectura</option>
+    <option>Educación</option>
+    <option>Derecho</option>
+  </select>
 
-<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=COP"></script>
+  <label>Frase inspiradora o logro</label>
+  <textarea id="frase" rows="3" placeholder="Ej: 'Aprender es construir puentes entre ideas.'"></textarea>
+
+  <button onclick="generarNFT()">Generar NFT local</button>
+
+  <div class="preview" id="preview"></div>
+</div>
+
 <script>
-const MONEDA='COP', LOCALE='es-CO';
-const money=new Intl.NumberFormat(LOCALE,{style:'currency',currency:MONEDA});
-const productos=[
-  {id:101,nombre:"Mochila Utadeo — Jorge Tadeo Lozano",precio:85000,categoria:"mochilas",img:"https://i.postimg.cc/HVw3frHD/Gemini-Generated-Image-kky6azkky6azkky6.png"},
-  {id:102,nombre:"Buso Utadeo — Azul Institucional",precio:125000,categoria:"ropa",img:"https://i.postimg.cc/5QcqrVRf/Gemini-Generated-Image-8ji0pg8ji0pg8ji0.png"},
-  {id:103,nombre:"Taza Utadeo — Colección Azul",precio:28000,categoria:"tazas",img:"https://i.postimg.cc/bsh9HqnW/Gemini-Generated-Image-6wjoy36wjoy36wjo.png"}
-];
-let carrito=new Map();
-
-const el={
-  contProds:document.getElementById('productos'),
-  lista:document.getElementById('lista-carrito'),
-  subtotal:document.getElementById('subtotal-text'),
-  descuento:document.getElementById('descuento-text'),
-  impuestos:document.getElementById('impuestos-text'),
-  total:document.getElementById('total-text'),
-  cantidad:document.getElementById('cantidad-carrito'),
-  select:document.getElementById('categoria'),
-  btnVaciar:document.getElementById('btn-vaciar'),
-  btnFinal:document.getElementById('btn-finalizar'),
-  paypal:document.getElementById('paypal-button-container')
-};
-
-function renderProductos(lista){
-  el.contProds.innerHTML='';
-  lista.forEach(p=>{
-    const div=document.createElement('article');
-    div.className='producto';
-    div.innerHTML=`
-      <img src="${p.img}" alt="${p.nombre}">
-      <h3>${p.nombre}</h3>
-      <div class="meta">Categoría: ${p.categoria}</div>
-      <p class="price">${money.format(p.precio)}</p>
-      <div class="controls">
-        <button class="btn btn-primary" data-add="${p.id}">Añadir</button>
-      </div>
-    `;
-    el.contProds.appendChild(div);
-  });
+// Genera hash SHA-256 (huella local)
+async function sha256Hex(str){
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 
-function filtrar(){
-  const sel=el.select.value;
-  const data=sel==='todos'?productos:productos.filter(p=>p.categoria===sel);
-  renderProductos(data);
+async function generarNFT(){
+  const nombre = document.getElementById("nombre").value || "Estudiante anónimo";
+  const programa = document.getElementById("programa").value;
+  const frase = document.getElementById("frase").value || "El conocimiento nos hace libres.";
+  const id = "NFT" + Math.random().toString(36).slice(2,8).toUpperCase();
+  const fecha = new Date().toISOString();
+
+  const metadata = {
+    id,
+    nombre,
+    programa,
+    frase,
+    imagen: "induccion.padres.utadeo.2019-8.jpg",
+    emisor: "UTADEO",
+    creado_en: fecha,
+    huella: await sha256Hex(nombre + programa + frase + fecha)
+  };
+
+  // Guardar localmente
+  localStorage.setItem("nft_"+id, JSON.stringify(metadata));
+
+  // Mostrar en pantalla
+  document.getElementById("preview").innerHTML = `
+    <h3>${nombre}</h3>
+    <p><em>${frase}</em></p>
+    <p>🎓 ${programa}</p>
+    <p class="muted">ID: ${id}<br>Huella: ${metadata.huella.slice(0,16)}...</p>
+    <button onclick='descargarNFT("${id}")'>Descargar JSON</button>
+  `;
 }
 
-function totales(){
-  const subtotal=[...carrito.values()].reduce((a,i)=>a+i.precio*i.cantidad,0);
-  const descuento=0, impuestos=0, total=subtotal;
-  const cantidad=[...carrito.values()].reduce((a,i)=>a+i.cantidad,0);
-  return{subtotal,descuento,impuestos,total,cantidad};
+function descargarNFT(id){
+  const data = localStorage.getItem("nft_"+id);
+  const blob = new Blob([data],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url; a.download=id+".json"; a.click();
+  URL.revokeObjectURL(url);
 }
-
-function pintarCarrito(){
-  el.lista.innerHTML='';
-  if(carrito.size===0){el.lista.innerHTML='<li>Carrito vacío</li>';}
-  else carrito.forEach(it=>{
-    const li=document.createElement('li');
-    li.innerHTML=`
-      <div>${it.nombre}<br><small>${money.format(it.precio)} x ${it.cantidad}</small></div>
-      <div class="qty">
-        <button data-dec="${it.id}">−</button>
-        <button data-inc="${it.id}">+</button>
-        <button class="remove" data-del="${it.id}">✖</button>
-      </div>`;
-    el.lista.appendChild(li);
-  });
-  const {subtotal,descuento,impuestos,total,cantidad}=totales();
-  el.subtotal.textContent=money.format(subtotal);
-  el.descuento.textContent=money.format(descuento);
-  el.impuestos.textContent=money.format(impuestos);
-  el.total.textContent=money.format(total);
-  el.cantidad.textContent=cantidad;
-  el.paypal.style.display=total>0?'block':'none';
-  if(total>0) renderPayPal(total);
-}
-
-function add(id){const p=productos.find(x=>x.id===id);if(!p)return;const it=carrito.get(id);if(it)it.cantidad++;else carrito.set(id,{...p,cantidad:1});pintarCarrito();}
-function dec(id){const it=carrito.get(id);if(!it)return;it.cantidad--;if(it.cantidad<=0)carrito.delete(id);pintarCarrito();}
-function del(id){carrito.delete(id);pintarCarrito();}
-
-function renderPayPal(total){
-  if(!window.paypal)return;
-  el.paypal.innerHTML='';
-  paypal.Buttons({
-    createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:total.toFixed(2)}}]}),
-    onApprove:(data,actions)=>actions.order.capture().then(()=>{alert('Pago aprobado (sandbox)');carrito.clear();pintarCarrito();})
-  }).render('#paypal-button-container');
-}
-
-document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]');if(a)add(+a.dataset.add);
-  const i=e.target.closest('[data-inc]');if(i)add(+i.dataset.inc);
-  const d=e.target.closest('[data-dec]');if(d)dec(+d.dataset.dec);
-  const r=e.target.closest('[data-del]');if(r)del(+r.dataset.del);
-});
-el.select.addEventListener('change',filtrar);
-el.btnVaciar.addEventListener('click',()=>{carrito.clear();pintarCarrito();});
-el.btnFinal.addEventListener('click',()=>alert('Pedido confirmado (demo)'));
-
-renderProductos(productos);
-pintarCarrito();
 </script>
+
 </body>
 </html>
